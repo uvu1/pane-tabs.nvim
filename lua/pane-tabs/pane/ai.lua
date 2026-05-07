@@ -36,7 +36,9 @@ local function setup_ai_win(win)
   set_win_option(win, "relativenumber", false)
   set_win_option(win, "signcolumn", "no")
   set_win_option(win, "foldcolumn", "0")
-  set_win_option(win, "wrap", false)
+  set_win_option(win, "wrap", true)
+  set_win_option(win, "linebreak", true)
+  set_win_option(win, "breakindent", true)
 
   pcall(vim.api.nvim_win_set_width, win, resolve_width(opts.ai.width))
 end

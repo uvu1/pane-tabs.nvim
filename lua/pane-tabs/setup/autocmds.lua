@@ -14,6 +14,8 @@ function M.setup()
     "BufAdd",
     "BufDelete",
     "BufWipeout",
+    "VimResized",
+    "WinResized",
   }, {
     group = vim.api.nvim_create_augroup("PaneTabsRefresh", { clear = true }),
     callback = function()
