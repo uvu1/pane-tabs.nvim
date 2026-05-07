@@ -27,24 +27,30 @@ function M.is_ai(buf)
   local ft = vim.bo[buf].filetype
   local name = vim.api.nvim_buf_get_name(buf):lower()
 
+  if vim.b[buf].pane_tabs_ai_provider then
+    return true
+  end
+
   if utils.contains(opts.filetypes.ai, ft) then
     return true
   end
 
-  if name:match("codecompanion") then
-    return true
-  end
+  if vim.bo[buf].buftype ~= "" then
+    if name:match("codecompanion") then
+      return true
+    end
 
-  if name:match("copilot") then
-    return true
-  end
+    if name:match("copilot") then
+      return true
+    end
 
-  if name:match("codex") then
-    return true
-  end
+    if name:match("codex") then
+      return true
+    end
 
-  if name:match("sidekick") then
-    return true
+    if name:match("sidekick") then
+      return true
+    end
   end
 
   return false
