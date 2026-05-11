@@ -39,6 +39,16 @@ M.defaults = {
     focus_on_open = true,
     focus_on_route = false,
     open_on_setup = false,
+
+    sessions = {
+      enabled = true,
+      auto_save = false,
+      save_on_close = true,
+      save_on_exit = true,
+      debounce_ms = 1000,
+      directory = nil,
+      max_entries = 100,
+    },
   },
 
   highlights = {

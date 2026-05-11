@@ -70,6 +70,10 @@ function M.setup()
       local utils = require("pane-tabs.utils")
 
       if state.ai_win and not utils.is_valid_win(state.ai_win) then
+        require("pane-tabs.pane.ai.sessions").save_for_event("close", {
+          notify = false,
+        })
+
         state.ai_win = nil
       end
 

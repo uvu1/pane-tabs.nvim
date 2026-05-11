@@ -41,7 +41,11 @@ function M.render()
     return require("pane-tabs.render.ai").render(buf)
   end
 
-  return require("pane-tabs.render.editor").render(buf)
+  if current_kind == "editor" then
+    return require("pane-tabs.render.editor").render(buf)
+  end
+
+  return ""
 end
 
 return M

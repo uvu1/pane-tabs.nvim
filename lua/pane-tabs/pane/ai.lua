@@ -244,6 +244,8 @@ function M.setup()
   for _, name in ipairs(M.provider_names()) do
     pane_for_provider(name)
   end
+
+  require("pane-tabs.pane.ai.sessions").setup()
 end
 
 function M.get_provider_name()
@@ -372,6 +374,10 @@ function M.focus()
 end
 
 function M.close()
+  require("pane-tabs.pane.ai.sessions").save_for_event("close", {
+    notify = false,
+  })
+
   if utils.is_valid_win(state.ai_win) then
     vim.api.nvim_win_close(state.ai_win, true)
   end
@@ -462,6 +468,34 @@ function M.open(provider_name)
   if not opts.ai.focus_on_open and utils.is_valid_win(previous_win) then
     vim.api.nvim_set_current_win(previous_win)
   end
+end
+
+function M.new_session(provider_name)
+  provider_name = provider_name ~= "" and provider_name or nil
+  provider_name = provider_name or M.get_provider_name()
+
+  if not provider_exists(provider_name) then
+    vim.notify("Unknown AI provider: " .. tostring(provider_name), vim.log.levels.WARN)
+    return
+  end
+
+  local pane = pane_for_provider(provider_name)
+
+  if pane and utils.is_valid_buf(pane.buf) and not vim.b[pane.buf].pane_tabs_placeholder then
+    local _, err = M.save_session(provider_name, {
+      notify = false,
+    })
+
+    if err then
+      vim.notify(err, vim.log.levels.WARN)
+    end
+  end
+
+  if pane then
+    pane.buf = pane.placeholder_buf
+  end
+
+  M.open(provider_name)
 end
 
 function M.move_buffer_to_ai(buf, move_opts)
@@ -557,6 +591,26 @@ function M.next_provider()
   M.switch(names[next_index], {
     focus = true,
   })
+end
+
+function M.save_session(provider_name, opts)
+  return require("pane-tabs.pane.ai.sessions").save(provider_name, opts)
+end
+
+function M.load_session(session, opts)
+  return require("pane-tabs.pane.ai.sessions").load(session, opts)
+end
+
+function M.select_session(opts)
+  return require("pane-tabs.pane.ai.sessions").select(opts)
+end
+
+function M.delete_session(session)
+  return require("pane-tabs.pane.ai.sessions").delete(session)
+end
+
+function M.list_sessions(opts)
+  return require("pane-tabs.pane.ai.sessions").list(opts)
 end
 
 return M

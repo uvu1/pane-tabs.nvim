@@ -65,6 +65,10 @@ function M.is_editor(buf)
     return false
   end
 
+  if not vim.bo[buf].buflisted then
+    return false
+  end
+
   if M.is_explorer(buf) or M.is_ai(buf) then
     return false
   end
@@ -85,7 +89,11 @@ function M.current(buf)
     return "ai"
   end
 
-  return "editor"
+  if M.is_editor(buf) then
+    return "editor"
+  end
+
+  return "other"
 end
 
 return M
